@@ -102,7 +102,7 @@ int main(int argc, char** argv) {
     }
 
     // Link with ld
-    snprintf(command, sizeof(command), "ld --verbose -o %s %s -lc --dynamic-linker /lib64/ld-linux-x86-64.so.2", output_filename, obj_filename);
+    snprintf(command, sizeof(command), "ld --verbose -e main -o %s %s -lc --dynamic-linker /lib64/ld-linux-x86-64.so.2", output_filename, obj_filename);
     printf("Executing: %s\n", command);
     if (system(command) != 0) {
         fprintf(stderr, "Linking failed\n");

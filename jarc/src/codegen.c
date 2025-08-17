@@ -31,6 +31,7 @@ static void generate_program(Program* program, FILE* outfile) {
     fprintf(outfile, "section .text\n");
     fprintf(outfile, "    global main\n");
     fprintf(outfile, "    extern printf\n");
+    fprintf(outfile, "    extern exit\n");
     fprintf(outfile, "\n");
     fprintf(outfile, "main:\n");
 
@@ -42,9 +43,8 @@ static void generate_program(Program* program, FILE* outfile) {
     // Boilerplate assembly footer (exit syscall)
     fprintf(outfile, "\n");
     fprintf(outfile, "    ; exit\n");
-    fprintf(outfile, "    mov rax, 60\n");
-    fprintf(outfile, "    xor rdi, rdi\n");
-    fprintf(outfile, "    syscall\n");
+    fprintf(outfile, "    mov rdi, 0\n");
+    fprintf(outfile, "    call exit\n");
 }
 
 static void generate_node(Node* node, FILE* outfile) {

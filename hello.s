@@ -4,6 +4,7 @@ section .data
 section .text
     global main
     extern printf
+    extern exit
 
 main:
     ; print number 42
@@ -13,6 +14,5 @@ main:
     call printf
 
     ; exit
-    mov rax, 60
-    xor rdi, rdi
-    syscall
+    mov rdi, 0
+    call exit
